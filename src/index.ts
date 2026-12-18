@@ -14,6 +14,11 @@ const app = new App({
             await say(`Welcome to the bakery, <@${event.user}>!`);
         }
     });
+    app.message(/.*catch him.*/i, async ({ message, say }) => {
+        await say(
+            `Run, run as fast as you can, you'll never catch me, I'm the GINGERBREAD MAN! :gingerbread-man:`,
+        );
+    });
 
     await app.start(process.env.PORT || 3000);
     app.logger.info("Gingebread man is running! (haha get it)");
