@@ -15,9 +15,16 @@ const app = new App({
         }
     });
     app.message(/.*catch him.*/i, async ({ message, say }) => {
-        await say(
-            `Run, run as fast as you can, you'll never catch me, I'm the G̵͖̗̬̈ï̶̤̭͊̍ň̵̳̿̾̄ḡ̸̼͒͘e̵̺̿ŕ̵̲̽b̷̬͗͐͊̃r̶̼̰͛̾̽͂ẻ̷̝̣ͅä̷̭́d̷̞͍̆́̑͜͝ ̴̭̹̀̒̃M̷͈̓͒̕a̶͈̻̐n̶͓̚! :gingerbread-man:`,
-        );
+        if (
+            message.subtype === undefined ||
+            message.subtype === "bot_message" ||
+            message.subtype === "file_share" ||
+            message.subtype === "thread_broadcast"
+        ) {
+            await say(
+                `Run, run as fast as you can, you'll never catch me, I'm the G̵͖̗̬̈ï̶̤̭͊̍ň̵̳̿̾̄ḡ̸̼͒͘e̵̺̿ŕ̵̲̽b̷̬͗͐͊̃r̶̼̰͛̾̽͂ẻ̷̝̣ͅä̷̭́d̷̞͍̆́̑͜͝ ̴̭̹̀̒̃M̷͈̓͒̕a̶͈̻̐n̶͓̚! :gingerbread-man:`,
+            );
+        }
     });
 
     app.message(
